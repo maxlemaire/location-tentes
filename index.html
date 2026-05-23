@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Location de tentes scouts</title>
+  <style>
+    :root {
+      --green-dark: #123f2a;
+      --green: #1f6b46;
+      --green-soft: #e9f2ec;
+      --sand: #f5efe2;
+      --gold: #d6a63a;
+      --text: #1d241f;
+      --muted: #66736a;
+      --white: #ffffff;
+      --shadow: 0 18px 45px rgba(18, 63, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #fbfaf6;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(251, 250, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(18, 63, 42, 0.08);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--green-dark);
+      letter-spacing: -0.03em;
+    }
+
+    .logo-mark {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      display: block;
+      overflow: hidden;
+      background: #fffefa;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .logo-ring {
+      fill: #fffefa;
+      stroke: var(--green-dark);
+      stroke-width: 6;
+    }
+
+    .logo-tree-shape {
+      fill: var(--green);
+    }
+
+    .logo-tent-shape {
+      fill: var(--green-dark);
+    }
+
+    .logo-door-shape {
+      fill: #fffefa;
+    }
+
+    .logo-knot-shape {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 6;
+      stroke-linecap: round;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--green-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 2px solid transparent;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--green-dark);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(18, 63, 42, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #0d2f20;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--green-dark);
+      border-color: rgba(18, 63, 42, 0.22);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green-dark);
+      background: var(--green-soft);
+    }
+
+    .hero {
+      padding: 82px 0 70px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow span {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.07em;
+      color: var(--green-dark);
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 1.16rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, var(--sand), #ffffff);
+      border: 1px solid rgba(18, 63, 42, 0.08);
+      border-radius: 34px;
+      min-height: 440px;
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(214, 166, 58, 0.2), transparent 65%);
+      top: -120px;
+      right: -130px;
+    }
+
+    .hero-logo {
+      width: min(380px, 76%);
+      height: auto;
+      position: relative;
+      z-index: 1;
+      display: block;
+      filter: drop-shadow(0 16px 28px rgba(18, 63, 42, 0.14));
+    }
+
+    .tent-illustration {
+      width: min(360px, 78%);
+      aspect-ratio: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .circle {
+      position: absolute;
+      inset: 0;
+      border: 12px solid var(--green-dark);
+      border-radius: 50%;
+    }
+
+    .tent-shape {
+      position: absolute;
+      left: 50%;
+      top: 30%;
+      width: 52%;
+      height: 44%;
+      transform: translateX(-50%);
+      background: var(--green-dark);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .tent-shape::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 36%;
+      height: 62%;
+      transform: translateX(-50%);
+      background: var(--sand);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .tree {
+      position: absolute;
+      left: 16%;
+      top: 28%;
+      width: 18%;
+      height: 45%;
+      background: var(--green);
+      clip-path: polygon(50% 0, 72% 26%, 60% 26%, 82% 50%, 66% 50%, 90% 76%, 56% 76%, 56% 100%, 44% 100%, 44% 76%, 10% 76%, 34% 50%, 18% 50%, 40% 26%, 28% 26%);
+      opacity: 0.9;
+    }
+
+    .knot {
+      position: absolute;
+      left: 50%;
+      bottom: 12%;
+      width: 92px;
+      height: 22px;
+      transform: translateX(-50%);
+      border: 8px solid var(--gold);
+      border-left-color: transparent;
+      border-right-color: transparent;
+      border-radius: 999px;
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-title {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      color: var(--green-dark);
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(18, 63, 42, 0.08);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(18, 63, 42, 0.06);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .card li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+      margin-right: 8px;
+    }
+
+    .tent-catalog {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .tent-product {
+      background: var(--white);
+      border: 1px solid rgba(18, 63, 42, 0.08);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(18, 63, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tent-product img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      background: var(--sand);
+      display: block;
+    }
+
+    .tent-product-content {
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .tent-product h3 {
+      font-size: 1.55rem;
+      line-height: 1.15;
+      color: var(--green-dark);
+      letter-spacing: -0.03em;
+    }
+
+    .tent-product p {
+      color: var(--muted);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .spec {
+      background: #fbfaf6;
+      border: 1px solid rgba(18, 63, 42, 0.08);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .spec span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .spec strong {
+      color: var(--green-dark);
+      font-size: 1rem;
+    }
+
+    .tent-features {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .tent-features li {
+      color: var(--muted);
+    }
+
+    .tent-features li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+      margin-right: 8px;
+    }
+
+    .tent-price {
+      background: var(--green-soft);
+      border: 1px solid rgba(18, 63, 42, 0.08);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .tent-price strong {
+      color: var(--green-dark);
+      font-size: 1.55rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .tent-price span {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .btn-reserve {
+      width: fit-content;
+    }
+
+    .tent-actions {
+      display: grid;
+      gap: 10px;
+      align-items: start;
+      margin-top: auto;
+    }
+
+    .manual-link {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      width: fit-content;
+    }
+
+    .manual-link:hover {
+      color: var(--green-dark);
+    }
+
+    .source-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 16px;
+    }
+
+    .highlight {
+      background: var(--green-dark);
+      color: var(--white);
+      border-radius: 34px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .highlight::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -90px;
+      bottom: -120px;
+      border-radius: 50%;
+      background: rgba(214, 166, 58, 0.18);
+    }
+
+    .highlight h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.06;
+      letter-spacing: -0.05em;
+      margin-bottom: 14px;
+    }
+
+    .highlight p {
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 560px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px;
+      border-radius: 20px;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .price-box {
+      background: var(--sand);
+      border-radius: 34px;
+      padding: 34px;
+      border: 1px solid rgba(18, 63, 42, 0.08);
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .price {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid rgba(18, 63, 42, 0.08);
+    }
+
+    .price strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .price .amount {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .contact-info {
+      background: linear-gradient(160deg, #123f2a, #0d2f20);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 30px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(18, 63, 42, 0.18);
+    }
+
+    .contact-info::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      right: -70px;
+      bottom: -80px;
+      border-radius: 50%;
+      background: rgba(214, 166, 58, 0.22);
+    }
+
+    .contact-visual {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .contact-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-step-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: var(--green-dark);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      font-weight: 900;
+      box-shadow: 0 6px 14px rgba(18, 63, 42, 0.18);
+    }
+
+    .contact-step strong {
+      color: var(--green-dark);
+      display: block;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .contact-step span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .phone-box {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fffefa, var(--sand));
+      color: var(--green-dark);
+      border: 1px solid rgba(18, 63, 42, 0.08);
+    }
+
+    .phone-box span {
+      display: block;
+      color: var(--green);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .phone-box strong {
+      display: block;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--green-dark);
+    }
+
+    .contact-info h3 {
+      color: var(--white);
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-info p {
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 18px;
+    }
+
+    form {
+      background: var(--white);
+      border: 1px solid rgba(18, 63, 42, 0.08);
+      border-radius: 30px;
+      padding: 30px;
+      box-shadow: 0 10px 28px rgba(18, 63, 42, 0.06);
+      display: grid;
+      gap: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-weight: 800;
+      color: var(--green-dark);
+      font-size: 0.95rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid rgba(18, 63, 42, 0.18);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font: inherit;
+      background: #fffefa;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(31, 107, 70, 0.1);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid rgba(18, 63, 42, 0.08);
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .highlight,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .cards,
+      .price-grid,
+      .tent-catalog {
+        grid-template-columns: 1fr;
+      }
+
+      .tent-product img {
+        height: 220px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-card {
+        min-height: 360px;
+        padding: 30px;
+      }
+
+      .hero-trust {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-phone-strip {
+        align-items: flex-start;
+      }
+
+      .highlight {
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Accueil">
+        <span class="logo-mark" aria-hidden="true">
+          <img class="logo-img" src="./logo.png" alt="" />
+        </span>
+        <span>Location de tentes scouts</span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#service">Service</a></li>
+          <li><a href="#tentes">Tentes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span></span> Location simple pour camps et week-ends</div>
+          <h1>Des tentes prêtes pour vos aventures scoutes.</h1>
+          <p>
+            Location de tentes solides, propres et adaptées aux mouvements de jeunesse.
+            Idéal pour les camps, week-ends d’unité, hikes, intendance et activités en plein air.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Demander un devis</a>
+            <a class="btn btn-secondary" href="#tentes">Voir les tentes</a>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-hidden="true">
+          <img class="hero-logo" src="./logo.png" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section id="service" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Un service pensé pour les scouts.</h2>
+          <p>
+            L’objectif est simple : vous permettre d’organiser votre camp sans devoir acheter,
+            stocker ou entretenir tout le matériel vous-même.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon">⛺</div>
+            <h3>Tentes adaptées</h3>
+            <p>Tentes pratiques pour dormir, stocker du matériel ou organiser l’intendance.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🧼</div>
+            <h3>Matériel propre</h3>
+            <p>Les tentes sont vérifiées entre chaque location pour éviter les mauvaises surprises.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🤝</div>
+            <h3>Contact simple</h3>
+            <p>Vous expliquez votre besoin, vos dates et votre unité. On vous répond avec une proposition claire.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentes" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Nos tentes</h2>
+          <p>
+            Deux formats complémentaires : une tente de patrouille compacte pour dormir, et une grande tente de groupe pour l’intendance, le matériel ou les activités communes.
+          </p>
+        </div>
+
+        <div class="tent-catalog">
+          <article class="tent-product">
+            <img
+              src="./SNJ.png"
+              alt="Tente de patrouille Alpino Start 4 x 4 m installée sur herbe"
+            />
+            <div class="tent-product-content">
+              <div>
+                <h3>Tente canadienne Alpino</h3>
+                <p>
+                  Tente de patrouille à double toit, adaptée aux camps scouts et aux petits groupes.
+                  Elle est fournie avec armature, piquets, câbles et sacs de transport.
+                </p>
+                <div class="tent-price">
+                  <strong>20 € / jour</strong>
+                  <span>*négociable selon la durée de la location</span>
+                </div>
+              </div>
+
+              <div class="spec-grid">
+                <div class="spec">
+                  <span>Dimensions</span>
+                  <strong>4 × 4 m</strong>
+                </div>
+                <div class="spec">
+                  <span>Capacité</span>
+                  <strong>Max. 12 personnes</strong>
+                </div>
+                <div class="spec">
+                  <span>Hauteur</span>
+                  <strong>210 cm ext.</strong>
+                </div>  
+              </div>
+
+              <div class="tent-actions">
+                <a class="btn btn-primary btn-reserve" href="#contact">Réserver</a>
+                <a class="manual-link" href="./20220105_setup_patrouille.pdf" target="_blank" rel="noopener">Voir la notice de montage</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tent-product">
+            <img
+              src="./canadienne.png"
+              alt="Grande tente de groupe Alpino Start Base verte installée sur herbe"
+            />
+            <div class="tent-product-content">
+              <div>
+                <h3>Tente SNJ</h3>
+                <p>
+                  Grande tente de groupe verte, spacieuse et polyvalente. Idéale comme tente d’intendance,
+                  espace de stockage ou zone commune pendant un camp.
+                </p>
+                <div class="tent-price">
+                  <strong>30 € / jour</strong>
+                  <span>*négociable selon la durée de la location</span>
+                </div>
+              </div>
+
+              <div class="spec-grid">
+                <div class="spec">
+                  <span>Dimensions</span>
+                  <strong>5 × 5.5 m</strong>
+                </div>
+                <div class="spec">
+                  <span>Hauteur centrale</span>
+                  <strong>250 cm</strong>
+                </div>
+              </div>
+
+              <div class="tent-actions">
+                <a class="btn btn-primary btn-reserve" href="#contact">Réserver</a>
+                <a class="manual-link" href="./Alpino-Castor-Base-Tent-27-sqm-Setup-Instructions.pdf" target="_blank" rel="noopener">Voir la notice de montage</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="source-note">
+          Les caractéristiques techniques pourront être ajustées selon l’état exact du matériel loué et les accessoires inclus.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="highlight">
+          <div>
+            <h2>Comment ça marche ?</h2>
+            <p>
+              Un fonctionnement volontairement simple pour éviter les pertes de temps avant le départ en camp.
+            </p>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div>
+                <strong>Demande</strong>
+                <p>Vous indiquez les dates, le nombre de personnes et le type de tentes souhaité.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div>
+                <strong>Confirmation</strong>
+                <p>On vérifie la disponibilité et on confirme le prix, la caution et les modalités.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div>
+                <strong>Location</strong>
+                <p>Retrait ou livraison à convenir, puis retour des tentes après l’activité.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Conditions pratiques</h2>
+          <p>Quelques points simples pour que la location se passe clairement, de la réservation au retour du matériel.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon">💶</div>
+            <h3>Caution et dégâts</h3>
+            <p>Une caution pourra être demandée lors de la réservation. Elle sera restituée après vérification du matériel.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">📋</div>
+            <h3>À prévoir</h3>
+            <ul>
+              <li>Un terrain adapté et suffisamment plat</li>
+              <li>Assez d’espace autour de la tente pour les haubans</li>
+              <li>Un retour des tentes propres et sèches dans la mesure du possible</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">🤝</div>
+            <h3>Modalités à confirmer</h3>
+            <p>Le prix final, les dates, la caution et les modalités de retrait ou de retour sont confirmés avant la location.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact">
+        <div class="contact-info">
+          <h3>Demander un devis</h3>
+          <p>
+            Remplis le formulaire : un mail prérempli sera automatiquement préparé avec votre demande de devis.
+          </p>
+
+          <div class="contact-visual" aria-label="Résumé des étapes de demande de devis">
+            <div class="contact-step">
+              <div class="contact-step-icon">1</div>
+              <div>
+                <strong>Expliquez votre besoin</strong>
+                <span>Dates, type de location, tente souhaitée et nombre de personnes.</span>
+              </div>
+            </div>
+            <div class="contact-step">
+              <div class="contact-step-icon">2</div>
+              <div>
+                <strong>Envoyez la demande</strong>
+                <span>Votre client mail s’ouvre avec un message déjà préparé.</span>
+              </div>
+            </div>
+            <div class="contact-step">
+              <div class="contact-step-icon">3</div>
+              <div>
+                <strong>Recevez une proposition</strong>
+                <span>Disponibilité, prix, caution et modalités sont confirmés par retour de mail.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-box">
+            <span>Contact direct</span>
+            <strong>+32 479 58 68 64</strong>
+          </div>
+        </div>
+
+        <form id="devis-form">
+          <label>
+            Nom / unité scoute
+            <input type="text" name="nom" placeholder="Ex. 12e unité - Louvain-la-Neuve" required />
+          </label>
+
+          <label>
+            Numéro de téléphone
+            <input type="tel" name="telephone" placeholder="Ex. +32 4XX XX XX XX" required />
+          </label>
+
+          <label>
+            Objet du mail
+            <input type="text" name="objet" value="Demande de devis - Location de tentes scouts" required />
+          </label>
+
+          <label>
+            Type de location
+            <select name="type-location">
+              <option>Week-end</option>
+              <option>Semaine</option>
+              <option>Camp complet</option>
+              <option>Autre demande</option>
+            </select>
+          </label>
+
+          <label>
+            Tente souhaitée
+            <select name="tente-souhaitee">
+              <option>Canadienne</option>
+              <option>SNJ</option>
+            </select>
+          </label>
+
+          <label>
+            Dates
+            <input type="text" name="dates" placeholder="Ex. du 12 au 24 juillet, ou dates à préciser" required />
+          </label>
+
+          <label>
+            Informations supplémentaires
+            <textarea name="message" placeholder="Nombre de personnes, nombre de tentes souhaitées, lieu, remarques particulières..." required></textarea>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Envoyer une demande de devis par mail</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Location de tentes scouts.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('devis-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const nom = form.elements['nom'].value.trim();
+      const telephone = form.elements['telephone'].value.trim();
+      const objet = form.elements['objet'].value.trim() || 'Demande de devis - Location de tentes scouts';
+      const typeLocation = form.elements['type-location'].value;
+      const tenteSouhaitee = form.elements['tente-souhaitee'].value;
+      const dates = form.elements['dates'].value.trim();
+      const message = form.elements['message'].value.trim();
+
+      const body = [
+        'Bonjour,',
+        '',
+        'Je souhaite faire une demande de location de tentes.',
+        '',
+        'Nom / unité scoute : ' + nom,
+        'Téléphone : ' + telephone,
+        'Type de location : ' + typeLocation,
+        'Tente souhaitée : ' + tenteSouhaitee,
+        'Dates : ' + dates,
+        '',
+        'Informations supplémentaires :',
+        message,
+        '',
+        'Merci d’avance,',
+        nom
+      ].join('\n');
+
+      const mailto = 'mailto:maxlempel10+tentes@gmail.com'
+        + '?subject=' + encodeURIComponent(objet)
+        + '&body=' + encodeURIComponent(body);
+
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
