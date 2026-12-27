@@ -69,6 +69,6 @@
       "permanent": false
     }
   ],
-  "buildCommand": "mkdir -p t-rental-v40 && tar -xzf t-rental-v40.tar.gz -C t-rental-v40 && cp googleb1b4881d4880bb80.html t-rental-v40/",
+  "buildCommand": "mkdir -p t-rental-v40 && tar -xzf t-rental-v40.tar.gz -C t-rental-v40 && cp googleb1b4881d4880bb80.html BingSiteAuth.xml t-rental-v40/",
   "cleanUrls": false
 }
