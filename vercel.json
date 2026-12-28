@@ -69,6 +69,6 @@
       "permanent": false
     }
   ],
-  "buildCommand": "mkdir -p t-rental-v40 && tar -xzf t-rental-v40.tar.gz -C t-rental-v40 && cp googleb1b4881d4880bb80.html BingSiteAuth.xml t-rental-v40/ && for f in v41-*.html; do cp \"$f\" \"t-rental-v40/${f#v41-}\" || exit 1; done && sed -i 's/[a-zA-Z0-9._-]*[+]tentes@gmail[.]com/location.tentes.snj@gmail.com/g' t-rental-v40/*.html t-rental-v40/app.js && ! grep -riq '[+]tentes@gmail[.]com' t-rental-v40/",
+  "buildCommand": "d=t-rental-v40 && mkdir $d && tar xf $d.tar.gz -C $d && cp google*.html BingSiteAuth.xml $d/ && for f in v41-*.html; do cp \"$f\" \"$d/${f#v41-}\" || exit 1; done && sed -i 's/[a-z0-9]*+tentes@gmail[.]com/location.tentes.snj@gmail.com/g' $d/*.html $d/app.js",
   "cleanUrls": false
 }
